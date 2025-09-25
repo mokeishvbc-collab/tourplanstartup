@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Startup</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; font-family: 'Poppins', sans-serif; background: #f9f9f9; }
+header { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+header .logo { font-size: 22px; font-weight: 700; color: #f4b400; }
+header nav a { margin: 0 15px; text-decoration: none; color: #000; font-weight: 500; position: relative; transition: color 0.3s; }
+header nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -3px; left: 0; background-color: #f4b400; transition: width 0.3s; }
+header nav a:hover { color: #f4b400; }
+header nav a:hover::after { width: 100%; }
+.contact-btn { background: #f4b400; padding: 10px 20px; color: #000; border-radius: 30px; font-weight: 600; transition: transform 0.3s, background 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+.contact-btn:hover { transform: scale(1.1); background: #f2a900; }
+.hero { position: relative; height: 90vh; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; overflow: hidden; border-bottom: 5px solid #f4b400; }
+.slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+.slide.active { opacity: 1; }
+.slide-text { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 28px; font-weight: 500; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); width: 80%; line-height: 1.4; display:none; }
+.hero h1 { font-size: 56px; font-weight: 700; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); line-height: 1.2; }
+.hero .highlight { font-family: 'Great Vibes', cursive; font-size: 64px; color: #f4b400; font-weight: 400; }
+.hero p { font-size: 20px; margin-top: 15px; text-shadow: 2px 2px 6px rgba(0,0,0,0.5); }
+.hero .prev, .hero .next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; border: none; font-size: 30px; padding: 10px 15px; cursor: pointer; border-radius: 50%; z-index: 5; transition: background 0.3s; }
+.hero .prev:hover, .hero .next:hover { background: rgba(0,0,0,0.8); }
+.hero .prev { left: 20px; }
+.hero .next { right: 20px; }
+.packages { padding: 60px 50px; background: #fafafa; }
+.packages h2 { text-align: center; font-size: 32px; margin-bottom: 40px; color: #333; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.card { position: relative; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.card img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.3s; }
+.card .info { position: absolute; bottom: 20px; left: 20px; color: #fff; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); }
+.card .info h3 { margin: 0; font-size: 20px; }
+.card button { background: #f4b400; border: none; padding: 8px 15px; margin-top: 10px; font-weight: 600; cursor: pointer; border-radius: 20px; transition: background 0.3s, transform 0.3s; }
+.card button:hover { background: #e0a800; transform: scale(1.05); }
+
+/* 🔹 Updated Enquiry Section */
+.enquiry { background: #f4b400; padding: 60px 20px; text-align: center; }
+.enquiry h2 { margin: 0 0 30px; font-size: 36px; color: #fff; text-shadow: 1px 1px 5px rgba(0,0,0,0.3); }
+.enquiry form { 
+  max-width: 700px; 
+  margin: auto; 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 40px;  /* more spacing between fields */
+  padding: 0 30px; /* extra left-right padding */
+}
+.enquiry input, .enquiry textarea { 
+  width: 100%; 
+  padding: 18px; 
+  border: none; 
+  border-radius: 12px; 
+  font-size: 16px; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+  transition: transform 0.3s, box-shadow 0.3s; 
+  margin-left: 10px;   /* 🔹 extra left margin */
+  margin-right: 10px;  /* 🔹 extra right margin */
+}
+.enquiry input:focus, .enquiry textarea:focus { 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2); 
+  outline: none; 
+}
+.enquiry textarea { 
+  resize: vertical; 
+  grid-column: 1/-1; 
+  min-height: 120px; 
+}
+.enquiry button { 
+  background: #000; 
+  color: #fff; 
+  padding: 18px 35px; 
+  border: none; 
+  font-weight: 600; 
+  cursor: pointer; 
+  border-radius: 30px; 
+  grid-column: 1/-1; 
+  font-size: 18px; 
+  transition: transform 0.3s, background 0.3s; 
+}
+.enquiry button:hover { transform: scale(1.05); background: #333; }
+
+footer { background: #000; color: #fff; padding: 20px; text-align: center; }
+
+@media(max-width:600px){
+  .hero h1{font-size:40px;} 
+  .hero .highlight{font-size:48px;} 
+  .hero p{font-size:16px;} 
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌍 TravelStart</div>
+<nav>
+<a href="#">Home</a>
+<a href="#">Company</a>
+<a href="#">Tours</a>
+<a href="#">Packages</a>
+<a href="#">Contact</a>
+</nav>
+<a href="tel:+919123456789" class="contact-btn">+91 9789572949</a>
+</header>
+
+<section class="hero">
+<img src="frntimg1.jpg" class="slide active" alt="Slide 1">
+<div class="slide-text">“Travel is the only thing you buy that makes you richer.”</div>
+<img src="frntimg2.jpeg" class="slide" alt="Slide 2">
+<div class="slide-text">“Adventure awaits, go find it.”</div>
+<img src="frnt3.jpg" class="slide" alt="Slide 3">
+<div class="slide-text">“Collect moments, not things.”</div>
+<div>
+<h1>
+<span class="highlight">Extraordinary</span><br>
+Travel, Worldclass
+</h1>
+<p>Discover amazing places with us. Your journey starts here.</p>
+</div>
+<button class="prev">&#10094;</button>
+<button class="next">&#10095;</button>
+</section>
+
+<section class="packages">
+<h2>Popular Packages</h2>
+<div class="grid">
+<div class="card"><img src="india1.cms" alt="India"><div class="info"><h3>India Tour Packages</h3><button>98 Tours</button></div></div>
+<div class="card"><img src="int1.jpeg" alt="International"><div class="info"><h3>International Tours</h3><button>362 Tours</button></div></div>
+<div class="card"><img src="hm1.jpeg" alt="Honeymoon"><div class="info"><h3>Honeymoon Packages</h3><button>120 Tours</button></div></div>
+<div class="card"><img src="euro1.jpeg" alt="Europe"><div class="info"><h3>Europe Tours</h3><button>54 Tours</button></div></div>
+<div class="card"><img src="party.webp" alt="Weekend Surprise"><div class="info"><h3>Weekend Surprise</h3><button>32 Tours</button></div></div>
+<div class="card"><img src="temps.jpeg" alt="Temples Tour"><div class="info"><h3>Temples Tour</h3><button>45 Tours</button></div></div>
+<div class="card"><img src="themepark.jpg" alt="Themepark Tours"><div class="info"><h3>Themepark Tours</h3><button>38 Tours</button></div></div>
+<div class="card"><img src="hills.jpeg" alt="Hills Tours"><div class="info"><h3>Hills Tours</h3><button>27 Tours</button></div></div>
+</div>
+</section>
+
+<section class="enquiry">
+<h2>Enquire Now</h2>
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="tel" placeholder="Phone Number" required>
+<input type="text" placeholder="Place" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Your Message"></textarea>
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<footer>
+<p>© 2025 TravelStart. All rights reserved.</p>
+</footer>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let texts=document.querySelectorAll(".slide-text");
+let index=0;
+let slideInterval=setInterval(showSlide,4000);
+function showSlide(){
+  slides.forEach((slide,i)=>{slide.classList.remove("active");texts[i].style.display="none";});
+  slides[index].classList.add("active");
+  texts[index].style.display="block";
+  index=(index+1)%slides.length;
+}
+document.querySelector(".prev").addEventListener("click",()=>{
+  index=(index-1+slides.length)%slides.length;
+  showSlide();
+  resetInterval();
+});
+document.querySelector(".next").addEventListener("click",()=>{
+  index=(index+1)%slides.length;
+  showSlide();
+  resetInterval();
+});
+function resetInterval(){ clearInterval(slideInterval); slideInterval=setInterval(showSlide,4000);}
+showSlide();
+</script>
+</body>
+</html>
